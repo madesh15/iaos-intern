@@ -1,0 +1,160 @@
+/* Payroll & HR Audit module — scoped layout styles.
+   Groups the 10 platform screens into a sidebar (instead of a flat row of
+   25 buttons) so the module is easy to navigate at a glance. */
+
+.phr-shell {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.phr-sidebar {
+  position: sticky;
+  top: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 10px;
+  box-shadow: var(--shadow-xs);
+}
+
+.phr-sidebar-heading {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 4px 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: 10px;
+}
+
+.phr-nav-group {
+  margin-bottom: 14px;
+}
+.phr-nav-group:last-child {
+  margin-bottom: 4px;
+}
+
+.phr-nav-group-title {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate-soft);
+  font-weight: 700;
+  padding: 0 10px 6px;
+}
+
+.phr-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  color: var(--slate);
+  text-align: left;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.phr-nav-item:hover {
+  background: var(--navy-tint);
+  color: var(--navy);
+}
+.phr-nav-item-active {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+}
+.phr-nav-item-active:hover {
+  background: var(--navy);
+  color: #fff;
+}
+.phr-nav-item span {
+  flex: 1;
+}
+.phr-nav-chevron {
+  opacity: 0.85;
+}
+
+.phr-content {
+  min-width: 0;
+}
+
+.phr-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--slate);
+  padding: 6px 2px;
+  margin-bottom: 10px;
+}
+.phr-back-link:hover {
+  color: var(--navy);
+}
+
+.phr-link-btn {
+  color: var(--navy);
+  font-weight: 600;
+  text-align: left;
+}
+.phr-link-btn:hover {
+  color: var(--gold-strong);
+  text-decoration: underline;
+}
+
+.phr-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  color: var(--slate-soft);
+}
+.phr-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: var(--ink);
+  background: transparent;
+}
+
+/* Collapse to a horizontal, scrollable nav on narrow screens so the module
+   stays usable on tablets without a persistent 232px sidebar eating space. */
+@media (max-width: 880px) {
+  .phr-shell {
+    grid-template-columns: 1fr;
+  }
+  .phr-sidebar {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 10px;
+  }
+  .phr-sidebar-heading {
+    width: 100%;
+    border-bottom: none;
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+  }
+  .phr-nav-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .phr-nav-group-title {
+    padding: 0 6px 0 0;
+  }
+  .phr-nav-item {
+    width: auto;
+  }
+}
