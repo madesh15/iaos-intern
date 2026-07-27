@@ -10,6 +10,9 @@ export default function ModuleDashboardView() {
     complaints: 2,
   });
 
+  const [runningDiagnostics, setRunningDiagnostics] = useState(false);
+  const [diagnosticReport, setDiagnosticReport] = useState<string | null>(null);
+
   useEffect(() => {
     async function loadStats() {
       try {
@@ -36,6 +39,30 @@ export default function ModuleDashboardView() {
     }
     loadStats();
   }, []);
+
+  async function runDiagnostics() {
+    setRunningDiagnostics(true);
+    setDiagnosticReport(null);
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+
+    const issues = [];
+    if (stats.coverage < 98) {
+      issues.push(`Inspection coverage is at ${stats.coverage}%. Ensure pending lots are processed to maintain target rates.`);
+    }
+    if (stats.ncrCount > 0) {
+      issues.push(`${stats.ncrCount} active Non-Conformance Reports (NCR) are currently open.`);
+    }
+    if (stats.complaints > 0) {
+      issues.push(`${stats.complaints} customer complaint linkages require auditor verification.`);
+    }
+
+    if (issues.length === 0) {
+      setDiagnosticReport("All monitored quality control gates are fully compliant! No anomalies detected.");
+    } else {
+      setDiagnosticReport(issues.join("\n\n"));
+    }
+    setRunningDiagnostics(false);
+  }
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -115,7 +142,7 @@ export default function ModuleDashboardView() {
           </div>
         </div>
 
-        <div className="card" style={{ padding: 22, display: "flex", flexDirection: "column", gap: 16 }}>
+        <div className="card" style={{ padding: 22, display: "flex", flexDirection: "column", gap: 16, height: "fit-content" }}>
           <h3 style={{ color: "var(--navy)" }}>Quality Risk Index</h3>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 0", flexDirection: "column", gap: 8 }}>
             <div style={{ fontSize: 44, fontWeight: 700, color: "var(--success)" }}>28 <span style={{ fontSize: 18, color: "var(--slate-soft)" }}>/ 100</span></div>
@@ -124,8 +151,31 @@ export default function ModuleDashboardView() {
           <div style={{ fontSize: 13, color: "var(--slate)" }}>
             Our risk score synthesizes NCR closure speed, Instrument calibration schedules, CoA compliance gaps, and Customer defect linkages.
           </div>
-          <button className="btn btn-primary btn-block" style={{ marginTop: "auto" }}>
-            Run Audit Diagnostics
+          
+          {diagnosticReport && (
+            <div className="alert alert-info" style={{ marginTop: 12, fontSize: 12, whiteSpace: "pre-line", display: "flex", flexDirection: "column", gap: 8 }}>
+              <div style={{ fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
+                <Icon name="file-check" size={14} />
+                Diagnostic Report
+              </div>
+              <div>{diagnosticReport}</div>
+              <button 
+                className="btn btn-ghost" 
+                style={{ alignSelf: "flex-end", padding: "4px 8px", fontSize: 11, height: "auto" }}
+                onClick={() => setDiagnosticReport(null)}
+              >
+                Clear
+              </button>
+            </div>
+          )}
+
+          <button 
+            className="btn btn-primary btn-block" 
+            style={{ marginTop: 12 }} 
+            onClick={runDiagnostics}
+            disabled={runningDiagnostics}
+          >
+            {runningDiagnostics ? "Running Diagnostics..." : "Run Audit Diagnostics"}
           </button>
         </div>
       </div>
