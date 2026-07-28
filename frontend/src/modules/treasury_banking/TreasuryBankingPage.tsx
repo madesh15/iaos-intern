@@ -1,104 +1,66 @@
-import { useEffect, useState } from "react";
-import { del, get, post } from "../../lib/api";
-
-// Auto-generated stub for "Treasury & Banking". Tenant-scoped CRUD — build on it.
-const SLUG = "treasury_banking";
-
-interface Item {
-  id: number;
-  title: string;
-  notes: string;
-}
+import { useState } from "react";
+import { TEST_TABS } from "./types";
+import "./treasury.css";
+import Dashboard from "./components/Dashboard";
+import BankReconciliation from "./components/BankReconciliation";
+import RoundTripping from "./components/RoundTripping";
+import BankCharges from "./components/BankCharges";
+import IdleBalance from "./components/IdleBalance";
+import SignatoryControls from "./components/SignatoryControls";
+import CashPositioning from "./components/CashPositioning";
+import FixedDeposits from "./components/FixedDeposits";
+import ForexDeals from "./components/ForexBanking";
+import BankGuarantees from "./components/BankGuarantees";
+import AutoDebit from "./components/AutoDebit";
+import ChequeDD from "./components/ChequeDD";
+import InterBankTransfers from "./components/InterBankTransfers";
+import FeeBenchmarking from "./components/FeeBenchmarking";
+import PositivePay from "./components/PositivePay";
+import EscrowAccounts from "./components/EscrowAccounts";
+import TestRulesConfig from "./components/TestRulesConfig";
+import AllExceptions from "./components/AllExceptions";
 
 export default function TreasuryBankingPage() {
-  const [items, setItems] = useState<Item[]>([]);
-  const [title, setTitle] = useState("");
-  const [notes, setNotes] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState<string>("dashboard");
 
-  async function refresh() {
-    setItems(await get<Item[]>(`/api/modules/${SLUG}/items`));
-    setLoading(false);
-  }
-  useEffect(() => {
-    refresh();
-  }, []);
-
-  async function add(e: React.FormEvent) {
-    e.preventDefault();
-    if (!title.trim()) return;
-    await post(`/api/modules/${SLUG}/items`, { title, notes });
-    setTitle("");
-    setNotes("");
-    refresh();
+  function renderPanel() {
+    switch (activeTab) {
+      case "dashboard": return <Dashboard onNavigate={setActiveTab} />;
+      case "TB-001": return <BankReconciliation />;
+      case "TB-002": return <RoundTripping />;
+      case "TB-003": return <BankCharges />;
+      case "TB-004": return <IdleBalance />;
+      case "TB-005": return <SignatoryControls />;
+      case "TB-006": return <CashPositioning />;
+      case "TB-007": return <FixedDeposits />;
+      case "TB-008": return <ForexDeals />;
+      case "TB-009": return <BankGuarantees />;
+      case "TB-010": return <AutoDebit />;
+      case "TB-011": return <ChequeDD />;
+      case "TB-012": return <InterBankTransfers />;
+      case "TB-013": return <FeeBenchmarking />;
+      case "TB-014": return <PositivePay />;
+      case "TB-015": return <EscrowAccounts />;
+      case "rules": return <TestRulesConfig />;
+      case "exceptions": return <AllExceptions />;
+      default: return <Dashboard onNavigate={setActiveTab} />;
+    }
   }
 
   return (
-    <div style={{ display: "grid", gap: 24, gridTemplateColumns: "1.5fr 1fr" }}>
-      <div className="card" style={{ overflow: "hidden", height: "fit-content" }}>
-        {loading ? (
-          <p style={{ padding: 18 }}>Loading…</p>
-        ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Notes</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((it) => (
-                <tr key={it.id}>
-                  <td>{it.title}</td>
-                  <td style={{ color: "var(--slate)" }}>{it.notes || "—"}</td>
-                  <td style={{ textAlign: "right" }}>
-                    <button
-                      className="btn btn-ghost"
-                      style={{ padding: "6px 12px" }}
-                      onClick={async () => {
-                        await del(`/api/modules/${SLUG}/items/${it.id}`);
-                        refresh();
-                      }}
-                    >
-                      Delete
-                    </button>
-                  </td>
-                </tr>
-              ))}
-              {items.length === 0 && (
-                <tr>
-                  <td colSpan={3} style={{ color: "var(--slate)" }}>
-                    No records yet.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        )}
+    <div className="tb-layout">
+      <div className="tb-tabs">
+        {TEST_TABS.map((tab) => (
+          <button
+            key={tab.id}
+            className={`tb-tab ${activeTab === tab.id ? "active" : ""}`}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
-
-      <form className="card" style={{ padding: 22 }} onSubmit={add}>
-        <h3 style={{ color: "var(--navy)", marginBottom: 14 }}>Add record</h3>
-        <div className="field">
-          <label>Title</label>
-          <input
-            className="input"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            required
-          />
-        </div>
-        <div className="field">
-          <label>Notes</label>
-          <input
-            className="input"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-          />
-        </div>
-        <button className="btn btn-primary btn-block">Add</button>
-      </form>
+      <div className="tb-panel">{renderPanel()}</div>
     </div>
   );
 }
