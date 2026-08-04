@@ -1,1 +1,0 @@
-"""Findings Tracking module."""

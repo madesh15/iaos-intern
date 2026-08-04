@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, get, post, del } from "../../lib/api";
 
-const put = <T>(p: string, data?: unknown) =>
+const put = <T,>(p: string, data?: unknown) =>
   api<T>(p, { method: "PUT", body: JSON.stringify(data ?? {}) });
 
 const SLUG = "engagement_fieldwork";
@@ -414,7 +414,7 @@ export default function EngagementFieldworkPage() {
                 >
                   <div style={{ fontWeight: 600, fontSize: 13.5, color: "var(--ink)" }}>{eng.title}</div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 6 }}>
-                    <span className={`badge ${getStatusColor(eng.status)}`} style={{ scale: "0.85", originX: "0" }}>
+                    <span className={`badge ${getStatusColor(eng.status)}`} style={{ scale: "0.85", transformOrigin: "0" }}>
                       {eng.status}
                     </span>
                   </div>

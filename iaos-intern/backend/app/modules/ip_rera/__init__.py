@@ -1,1 +1,0 @@
-"""RERA module."""

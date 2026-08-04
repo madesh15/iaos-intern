@@ -8,10 +8,12 @@ import AppShell from "./pages/AppShell";
 import Dashboard from "./pages/Dashboard";
 import Admin from "./pages/Admin";
 import ModuleHost from "./pages/ModuleHost";
+import { Toaster } from 'react-hot-toast';
 
 export default function App() {
   return (
     <AuthProvider>
+      <Toaster position="bottom-right" />
       <BrowserRouter>
         <Routes>
           {/* Public */}

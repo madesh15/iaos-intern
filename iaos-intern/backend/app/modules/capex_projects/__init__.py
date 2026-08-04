@@ -1,1 +1,0 @@
-"""Capex & Projects module."""

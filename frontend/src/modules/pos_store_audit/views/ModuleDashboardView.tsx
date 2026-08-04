@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { get } from "../../../lib/api";
 import { Icon } from "../../../components/Icon";
+import { RefreshCw, Archive } from "lucide-react";
 
 export default function ModuleDashboardView() {
   const [stats, setStats] = useState({
@@ -47,7 +48,7 @@ export default function ModuleDashboardView() {
 
         <div className="card" style={{ padding: 20, display: "flex", alignItems: "center", gap: 16 }}>
           <div style={{ background: "var(--gold-tint)", color: "var(--gold-strong)", padding: 12, borderRadius: "50%", display: "flex" }}>
-            <Icon name="refresh-cw" size={24} />
+            <RefreshCw size={24} />
           </div>
           <div>
             <div style={{ fontSize: 13, color: "var(--slate)", fontWeight: 600 }}>Pending Reconciliations</div>
@@ -69,7 +70,7 @@ export default function ModuleDashboardView() {
 
         <div className="card" style={{ padding: 20, display: "flex", alignItems: "center", gap: 16 }}>
           <div style={{ background: "var(--navy-tint)", color: "var(--slate)", padding: 12, borderRadius: "50%", display: "flex" }}>
-            <Icon name="archive" size={24} />
+            <Archive size={24} />
           </div>
           <div>
             <div style={{ fontSize: 13, color: "var(--slate)", fontWeight: 600 }}>Shrinkage Events</div>

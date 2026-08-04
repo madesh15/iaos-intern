@@ -1,1 +1,0 @@
-"""Customer Master & Credit module."""

@@ -1,1 +1,0 @@
-"""Borrowings & Covenants module."""

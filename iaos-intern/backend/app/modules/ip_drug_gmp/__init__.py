@@ -1,1 +1,0 @@
-"""Drug/GMP module."""

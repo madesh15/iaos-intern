@@ -29,7 +29,7 @@ export default function Signup() {
       await signup(form);
       navigate("/app");
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Signup failed");
+      setError(err instanceof Error ? err.message : "Signup failed");
     } finally {
       setBusy(false);
     }

@@ -1,1 +1,0 @@
-"""Trade Schemes module."""

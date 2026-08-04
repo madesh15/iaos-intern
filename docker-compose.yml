@@ -27,12 +27,15 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: mysql+pymysql://iaos:iaos_password@db:3306/iaos
-      SECRET_KEY: change-me-in-production
+      SECRET_KEY: ${SECRET_KEY}
       CORS_ORIGINS: http://localhost:5173
       SUPERADMIN_EMAIL: admin@capcorp.com
       SUPERADMIN_PASSWORD: ChangeMe123!
     ports:
       - "8000:8000"
+    volumes:
+      - iaos_uploads:/app/app/uploads
 
 volumes:
   iaos_db:
+  iaos_uploads:

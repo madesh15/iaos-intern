@@ -22,7 +22,7 @@ export default function Login() {
       await login(email, password);
       navigate("/app");
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Login failed");
+      setError(err instanceof Error ? err.message : "Login failed");
     } finally {
       setBusy(false);
     }

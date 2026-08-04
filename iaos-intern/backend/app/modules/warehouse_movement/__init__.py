@@ -1,1 +1,0 @@
-"""Warehouse & Movement module."""

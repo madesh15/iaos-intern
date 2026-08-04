@@ -1,5 +1,6 @@
 import { useState, lazy, Suspense } from "react";
 import { Icon } from "../../components/Icon";
+import { Filter } from "lucide-react";
 
 const PosToBankReconciliationView = lazy(() => import("./views/PosToBankReconciliationView"));
 const CashVarianceAnalyticsView = lazy(() => import("./views/CashVarianceAnalyticsView"));
@@ -133,7 +134,7 @@ export default function PosStoreAuditPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
           <div style={{ position: "absolute", left: 12, top: 12, color: "var(--slate-soft)", display: "flex" }}>
-            <Icon name="filter" size={16} />
+            <Filter size={16} />
           </div>
         </div>
 

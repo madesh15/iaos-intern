@@ -129,7 +129,7 @@ export default function PettyCashFloatView() {
         </div>
         <div className="field">
           <label>Replenishment Amount</label>
-          <input className="input" type="number" value={form.replenishment_amount} onChange={(e) => setForm({ ...form, replenishment_amount: e.target.value })} placeholder="e.g. 3500" />
+          <input className="input" type="number" value={form.replenished_amount} onChange={(e) => setForm({ ...form, replenished_amount: e.target.value })} placeholder="e.g. 3500" />
         </div>
         <div className="field">
           <label>As-of Date</label>

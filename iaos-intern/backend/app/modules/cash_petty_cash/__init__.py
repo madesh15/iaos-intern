@@ -1,1 +1,0 @@
-"""Cash & Petty Cash module."""
