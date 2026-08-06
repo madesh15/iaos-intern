@@ -1,15 +1,15 @@
 :root {
-  /* Cap Corporate — white theme, navy authority + gold accent */
+  /* Cap Corporate Executive Default Theme — Navy Authority + Gold Accent */
   --navy: #0b1f3a;
   --navy-deep: #071528;
-  --navy-tint: #eef1f6; /* light navy wash for active/hover surfaces */
+  --navy-tint: #eef1f6;
   --gold: #b8862b;
   --gold-strong: #9a6f1f;
   --gold-tint: #faf4e6;
   --ink: #0f172a;
   --slate: #51607a;
   --slate-soft: #7b8698;
-  --canvas: #f7f8fa; /* app background */
+  --canvas: #f7f8fa;
   --surface: #ffffff;
   --line: #e5e8ee;
   --line-soft: #eef0f4;
@@ -17,14 +17,15 @@
   --success-tint: #e7f4ef;
   --danger: #b42318;
   --danger-tint: #fdeceb;
-  --radius: 14px;
-  --radius-sm: 9px;
+
+  --radius: 12px;
+  --radius-sm: 8px;
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
-  --font: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+
+  --font: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-head: "Poppins", var(--font);
 }
 
@@ -34,25 +35,20 @@
   padding: 0;
 }
 
-html,
-body,
-#root {
+html, body, #root {
   height: 100%;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  font-family: var(--font);
-  color: var(--ink);
-  background: var(--surface);
-  -webkit-font-smoothing: antialiased;
   line-height: 1.55;
-  font-size: 15px;
 }
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-head);
   color: var(--navy);
   letter-spacing: -0.01em;
@@ -69,41 +65,56 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+  user-select: none;
 }
 
-::selection {
-  background: var(--gold-tint);
-}
-
-/* ── Buttons ─────────────────────────────────────────── */
+/* ── Interactive Buttons with Click Micro-Animations ── */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 20px;
+  padding: 10px 18px;
   border-radius: var(--radius-sm);
   font-weight: 600;
-  font-size: 14.5px;
+  font-size: 14px;
   cursor: pointer;
-  transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease,
-    color 0.15s ease;
+  transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1),
+              background 0.15s ease,
+              box-shadow 0.15s ease,
+              border-color 0.15s ease,
+              color 0.15s ease;
+  position: relative;
+  overflow: hidden;
 }
+
+/* Click Press Micro-Animation */
+.btn:active {
+  transform: scale(0.96) translateY(1px) !important;
+}
+
 .btn-primary {
   background: var(--navy);
-  color: #fff;
+  color: #ffffff;
   box-shadow: var(--shadow-xs);
 }
 .btn-primary:hover {
   background: var(--navy-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(11, 31, 58, 0.25);
 }
+
 .btn-gold {
   background: var(--gold);
-  color: #fff;
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
 }
 .btn-gold:hover {
   background: var(--gold-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(184, 134, 43, 0.3);
 }
+
 .btn-ghost {
   background: var(--surface);
   color: var(--navy);
@@ -112,58 +123,63 @@ button {
 .btn-ghost:hover {
   background: var(--canvas);
   border-color: #d3d8e2;
+  transform: translateY(-1px);
 }
+
 .btn-block {
   width: 100%;
 }
 .btn-lg {
-  padding: 14px 26px;
-  font-size: 15.5px;
+  padding: 13px 24px;
+  font-size: 15px;
 }
 .btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+  transform: none !important;
 }
 
-/* ── Forms ───────────────────────────────────────────── */
+/* ── Form Controls ── */
 .field {
   margin-bottom: 16px;
 }
 .field label {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--slate);
   margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
-.input,
-.select {
+
+.input, .select {
   width: 100%;
-  padding: 11px 13px;
+  padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  font-size: 15px;
+  font-size: 14px;
   font-family: inherit;
   color: var(--ink);
   background: var(--surface);
-  transition: border 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .input::placeholder {
   color: var(--slate-soft);
 }
-.input:focus,
-.select:focus {
+.input:focus, .select:focus {
   outline: none;
   border-color: var(--navy);
   box-shadow: 0 0 0 3px rgba(11, 31, 58, 0.1);
 }
 
-/* ── Surfaces ────────────────────────────────────────── */
+/* ── Cards & Badges ── */
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .badge {
@@ -172,7 +188,7 @@ button {
   gap: 5px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
@@ -205,22 +221,22 @@ button {
   border: 1px solid rgba(180, 35, 24, 0.18);
 }
 
+/* Tables */
 table {
   width: 100%;
   border-collapse: collapse;
 }
-th,
-td {
+th, td {
   text-align: left;
-  padding: 13px 16px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--line-soft);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 tr:last-child td {
   border-bottom: none;
 }
 th {
-  font-size: 11.5px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--slate-soft);
